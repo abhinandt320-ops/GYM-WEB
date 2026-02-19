@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Member dashboard - Track your fitness progress">
+    <title>Dashboard - Elite Fitness Studio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">ELITE<span>FITNESS</span></a>
+                <button class="mobile-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu">
+                    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                    <li><a href="#" id="logoutBtn">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Welcome back, <span id="memberName">Member</span>!</h1>
+                <p>Track your progress and stay motivated</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>📊 Progress Overview</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-value">12</span>
+                            <span class="stat-label">Workouts This Month</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">8.5</span>
+                            <span class="stat-label">lbs Lost</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">45</span>
+                            <span class="stat-label">Days Active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>🎯 Current Goals</h3>
+                    <div class="goals-list">
+                        <div class="goal-item">
+                            <span>Lose 20 lbs</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 42%"></div>
+                            </div>
+                            <span class="progress-text">42% Complete</span>
+                        </div>
+                        <div class="goal-item">
+                            <span>Workout 4x per week</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                            <span class="progress-text">3/4 This Week</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-section">
+                <h2>Workout Log</h2>
+                <div class="workout-log">
+                    <form class="log-form" id="workoutForm">
+                        <input type="date" id="workoutDate" required>
+                        <input type="text" id="workoutType" placeholder="Workout Type" required>
+                        <input type="number" id="workoutDuration" placeholder="Duration (min)" required>
+                        <button type="submit" class="btn btn-primary">Log Workout</button>
+                    </form>
+                    <div class="workout-history">
+                        <div class="workout-entry">
+                            <span class="workout-date">Feb 18, 2024</span>
+                            <span class="workout-type">Upper Body Strength</span>
+                            <span class="workout-duration">60 min</span>
+                        </div>
+                        <div class="workout-entry">
+                            <span class="workout-date">Feb 16, 2024</span>
+                            <span class="workout-type">HIIT Cardio</span>
+                            <span class="workout-duration">45 min</span>
+                        </div>
+                        <div class="workout-entry">
+                            <span class="workout-date">Feb 14, 2024</span>
+                            <span class="workout-type">Lower Body Strength</span>
+                            <span class="workout-duration">55 min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-section">
+                <h2>Body Measurements</h2>
+                <div class="measurements">
+                    <form class="measurement-form" id="measurementForm">
+                        <input type="date" id="measurementDate" required>
+                        <input type="number" step="0.1" id="weight" placeholder="Weight (lbs)" required>
+                        <input type="number" step="0.1" id="bodyFat" placeholder="Body Fat %">
+                        <button type="submit" class="btn btn-primary">Log Measurement</button>
+                    </form>
+                    <div class="measurement-history">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Weight</th>
+                                    <th>Body Fat %</th>
+                                    <th>Change</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Feb 18, 2024</td>
+                                    <td>175.5 lbs</td>
+                                    <td>22.3%</td>
+                                    <td class="positive">-1.2 lbs</td>
+                                </tr>
+                                <tr>
+                                    <td>Feb 11, 2024</td>
+                                    <td>176.7 lbs</td>
+                                    <td>23.1%</td>
+                                    <td class="positive">-2.1 lbs</td>
+                                </tr>
+                                <tr>
+                                    <td>Feb 4, 2024</td>
+                                    <td>178.8 lbs</td>
+                                    <td>24.0%</td>
+                                    <td>-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-section">
+                <h2>Progress Photos</h2>
+                <div class="progress-photos">
+                    <button class="btn btn-secondary" id="uploadPhotoBtn">Upload New Photo</button>
+                    <div class="photo-grid">
+                        <div class="photo-item">
+                            <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400"
+                                alt="Progress photo">
+                            <span class="photo-date">Feb 1, 2024</span>
+                        </div>
+                        <div class="photo-item">
+                            <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400"
+                                alt="Progress photo">
+                            <span class="photo-date">Jan 1, 2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>ELITE<span>FITNESS</span></h3>
+                    <p>Transform your body, elevate your mind, and unlock your true potential.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="programs.html">Programs</a></li>
+                        <li><a href="transformations.html">Success Stories</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>📍 123 Fitness Ave, City, State 12345</li>
+                        <li>📞 (123) 456-7890</li>
+                        <li>✉️ info@elitefitness.com</li>
+                        <li>🕐 Mon-Fri: 5AM-10PM</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#">Instagram</a>
+                        <a href="#">Facebook</a>
+                        <a href="#">YouTube</a>
+                        <a href="#">TikTok</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Elite Fitness Studio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
